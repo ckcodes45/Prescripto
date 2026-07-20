@@ -293,7 +293,16 @@ npm install
 
 ---
 
-## Run Project
+## Run Project with Docker (Recommended)
+
+```bash
+# Make sure Docker Desktop is running, then execute:
+docker-compose up -d
+```
+
+---
+
+## Run Project Locally (Without Docker)
 
 ### Start Backend Server
 

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./backend/.env
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_BACKEND_URL=http://localhost:4000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  management:
+    build:
+      context: ./management
+      args:
+        - VITE_BACKEND_URL=http://localhost:4000
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
